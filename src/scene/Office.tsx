@@ -869,6 +869,8 @@ function SecretDot({ id, p }: { id: SecretId; p: V3 }) {
   );
 }
 
+const CERT_AI = drawCertificate("AI Practitioner", "2026");
+const CERT_CLOUD = drawCertificate("Cloud Practitioner", "2026");
 const BANNER_ART = drawStackBanner(["Java", "Spring Boot", "Python", "SQL", "MongoDB", "AWS", "Docker"]);
 
 /** A hanging cloth with a very soft ripple. */
@@ -891,7 +893,8 @@ function Wall() {
   const bannerCloth = useMemo(bannerGeometry, []);
   useEffect(() => () => bannerCloth.dispose(), [bannerCloth]);
   const diploma = useTexture(620, 340, drawDiploma);
-  const certificate = useTexture(620, 380, drawCertificate);
+  const certAi = useTexture(480, 380, CERT_AI);
+  const certCloud = useTexture(480, 380, CERT_CLOUD);
   const paper = useTexture(400, 520, drawPaper);
   const ticker = useMemo(() => {
     const texture = makeTexture(1536, 64, drawTicker);
@@ -941,8 +944,9 @@ function Wall() {
         <Framed p={[1.76, 2.85, 0]} w={0.74} h={0.41} map={diploma} />
       </Hotspot>
 
-      <Hotspot label={labelOf("certification")} onTap={() => select("certification")} labelAt={[2.78, 2.34, 0.16]} hit={{ p: [2.78, 2.85, 0.05], s: [0.96, 0.76, 0.1] }}>
-        <Framed p={[2.78, 2.85, 0]} w={0.74} h={0.45} map={certificate} matWidth={0.06} vivid />
+      <Hotspot label={labelOf("certification")} onTap={() => select("certification")} labelAt={[2.83, 2.34, 0.16]} hit={{ p: [2.83, 2.85, 0.05], s: [1.06, 0.5, 0.1] }}>
+        <Framed p={[2.56, 2.85, 0]} w={0.34} h={0.27} map={certCloud} matWidth={0.04} vivid />
+        <Framed p={[3.1, 2.85, 0]} w={0.34} h={0.27} map={certAi} matWidth={0.04} vivid />
       </Hotspot>
 
       {/* The paper stays small on the wall but has its own section */}

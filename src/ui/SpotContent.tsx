@@ -1,6 +1,6 @@
 import { Suspense, lazy, useState } from "react";
 import { PROJECTS, type Localized, type Project } from "../content/projects";
-import { ABOUT, CERTIFICATION, CONTACT, COURSEWORK, EXPERIENCE, RESUMES, STACK, UI, type Lang, type SpotId } from "../content/site";
+import { ABOUT, CERTIFICATIONS, CONTACT, COURSEWORK, EXPERIENCE, RESUMES, STACK, UI, type Lang, type SpotId } from "../content/site";
 
 const MonitorPanel = lazy(() => import("./MonitorPanel"));
 
@@ -202,13 +202,17 @@ export function SpotContent({ spot, lang, slug, onProject, readingMode }: Props)
     case "certification":
       return (
         <>
-          <h3>{CERTIFICATION.name}</h3>
-          <p className="mono-note">{CERTIFICATION.issuer} · {t(CERTIFICATION.date)}</p>
-          <div className="actions">
-            <a className="button" href={CERTIFICATION.url} target="_blank" rel="noopener">{t(UI.credential)} ↗</a>
-          </div>
-          <h4>{t(UI.certCoversTitle)}</h4>
-          <div className="chips">{CERTIFICATION.covers.map((item) => <span key={item.en}>{t(item)}</span>)}</div>
+          {CERTIFICATIONS.map((certification) => (
+            <article className="cert" key={certification.name}>
+              <h3>{certification.name}</h3>
+              <p className="mono-note">{certification.issuer} · {t(certification.date)}</p>
+              <div className="actions">
+                <a className="button" href={certification.url} target="_blank" rel="noopener">{t(UI.credential)} ↗</a>
+              </div>
+              <h4>{t(UI.certCoversTitle)}</h4>
+              <div className="chips">{certification.covers.map((item) => <span key={item.en}>{t(item)}</span>)}</div>
+            </article>
+          ))}
         </>
       );
     case "paper":

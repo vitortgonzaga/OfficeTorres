@@ -284,7 +284,8 @@ export const drawDiploma: Draw = (c, w, h) => {
   c.fillText("2022 — 2027", w / 2, 300);
 };
 
-export const drawCertificate: Draw = (c, w, h) => {
+/** A small AWS certificate for the wall. The title is the certification's name after "Certified". */
+export const drawCertificate = (title: string, year: string): Draw => (c, w, h) => {
   const background = c.createLinearGradient(0, 0, w, h);
   background.addColorStop(0, "#172238");
   background.addColorStop(1, "#232f4b");
@@ -292,21 +293,21 @@ export const drawCertificate: Draw = (c, w, h) => {
   c.fillRect(0, 0, w, h);
   c.strokeStyle = "#ff9d2a";
   c.lineWidth = 4;
-  c.strokeRect(18, 18, w - 36, h - 36);
+  c.strokeRect(16, 16, w - 32, h - 32);
   c.textAlign = "center";
   c.fillStyle = "#ff9d2a";
-  c.font = `800 74px ${DISPLAY}`;
-  c.fillText("AWS", w / 2, 112);
+  c.font = `800 72px ${DISPLAY}`;
+  c.fillText("AWS", w / 2, 108);
   c.fillStyle = "#ffffff";
   c.font = `500 28px ${DISPLAY}`;
-  c.fillText("Certified", w / 2, 158);
-  c.font = `800 46px ${DISPLAY}`;
-  c.fillText("AI Practitioner", w / 2, 224);
+  c.fillText("Certified", w / 2, 152);
+  c.font = `800 40px ${DISPLAY}`;
+  c.fillText(title, w / 2, 212, w - 60);
   c.fillStyle = "#c7cfe4";
-  c.font = `500 28px ${DISPLAY}`;
-  c.fillText("Vitor Gonzaga", w / 2, 292);
+  c.font = `500 26px ${DISPLAY}`;
+  c.fillText("Vitor Gonzaga", w / 2, 282);
   c.font = `500 20px ${MONO}`;
-  c.fillText("2026", w / 2, 338);
+  c.fillText(year, w / 2, 330);
 };
 
 export const drawPaper: Draw = (c, w, h) => {

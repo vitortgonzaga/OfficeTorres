@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEven
 import contributions from "../content/contributions.json";
 import { PROJECTS } from "../content/projects";
 import { FEATURES } from "../features";
-import { ABOUT, CERTIFICATION, CONTACT, EXPERIENCE, RESUMES, STACK, type Lang, type SpotId } from "../content/site";
+import { ABOUT, CERTIFICATIONS, CONTACT, EXPERIENCE, RESUMES, STACK, type Lang, type SpotId } from "../content/site";
 import { EXTRAS } from "./SpotContent";
 
 type Tab = "terminal" | "github";
@@ -128,7 +128,7 @@ function TerminalTab({ lang, onProject, onGithub }: PanelProps & { onGithub: () 
       case "education":
         return [
           { text: pt ? "Engenharia de Software · Inatel · 2022 a 2027" : "Software Engineering · Inatel · 2022 to 2027" },
-          { text: CERTIFICATION.name, tone: "ok" },
+          ...CERTIFICATIONS.map((certification) => ({ text: certification.name, tone: "ok" as const })),
         ];
       case "resume":
         return RESUMES.flatMap((resume) => [

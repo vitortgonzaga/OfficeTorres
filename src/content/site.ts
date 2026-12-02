@@ -35,7 +35,7 @@ export const SPOTS: Spot[] = [
   { id: "phone", nav: true, object: { pt: "Celular", en: "Phone" }, label: { pt: "Contato", en: "Contact" } },
   { id: "extras", object: { pt: "Gaveta", en: "Drawer" }, label: { pt: "Outros projetos", en: "Other projects" } },
   { id: "diploma", object: { pt: "Diploma", en: "Diploma" }, label: { pt: "Formação", en: "Education" } },
-  { id: "certification", object: { pt: "Certificado", en: "Certificate" }, label: { pt: "Certificação", en: "Certification" } },
+  { id: "certification", object: { pt: "Certificados", en: "Certificates" }, label: { pt: "Certificações", en: "Certifications" } },
   { id: "paper", object: { pt: "Artigo", en: "Paper" }, label: { pt: "Artigo", en: "Paper" } },
 ];
 
@@ -187,20 +187,34 @@ export const CONTACT = {
   ],
 };
 
-export const CERTIFICATION = {
-  name: "AWS Certified AI Practitioner",
-  issuer: "Amazon Web Services",
-  date: { pt: "setembro de 2026", en: "September 2026" },
-  url: "https://www.credly.com/badges/74878ff4-71fa-4c93-958c-4c3516a8945d/public_url",
-  /** The exam domains, from AWS's public exam guide. */
-  covers: [
-    { pt: "Fundamentos de IA e ML", en: "Fundamentals of AI and ML" },
-    { pt: "Fundamentos de IA generativa", en: "Fundamentals of generative AI" },
-    { pt: "Aplicações de modelos de fundação", en: "Applications of foundation models" },
-    { pt: "Diretrizes para IA responsável", en: "Guidelines for responsible AI" },
-    { pt: "Segurança, conformidade e governança para soluções de IA", en: "Security, compliance and governance for AI solutions" },
-  ] as Localized[],
-};
+/** Newest first. The exam domains come from AWS's public exam guides. */
+export const CERTIFICATIONS: Array<{ name: string; issuer: string; date: Localized; url: string; covers: Localized[] }> = [
+  {
+    name: "AWS Certified Cloud Practitioner",
+    issuer: "Amazon Web Services",
+    date: { pt: "novembro de 2026", en: "November 2026" },
+    url: "https://www.credly.com/badges/67755427-506b-43c5-9d7c-f337d27d961c/public_url",
+    covers: [
+      { pt: "Conceitos de nuvem", en: "Cloud concepts" },
+      { pt: "Segurança e conformidade", en: "Security and compliance" },
+      { pt: "Tecnologia e serviços de nuvem", en: "Cloud technology and services" },
+      { pt: "Faturamento, preços e suporte", en: "Billing, pricing and support" },
+    ],
+  },
+  {
+    name: "AWS Certified AI Practitioner",
+    issuer: "Amazon Web Services",
+    date: { pt: "setembro de 2026", en: "September 2026" },
+    url: "https://www.credly.com/badges/74878ff4-71fa-4c93-958c-4c3516a8945d/public_url",
+    covers: [
+      { pt: "Fundamentos de IA e ML", en: "Fundamentals of AI and ML" },
+      { pt: "Fundamentos de IA generativa", en: "Fundamentals of generative AI" },
+      { pt: "Aplicações de modelos de fundação", en: "Applications of foundation models" },
+      { pt: "Diretrizes para IA responsável", en: "Guidelines for responsible AI" },
+      { pt: "Segurança, conformidade e governança para soluções de IA", en: "Security, compliance and governance for AI solutions" },
+    ],
+  },
+];
 
 export const SECRETS = {
   sports: {
